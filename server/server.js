@@ -6,6 +6,7 @@ const authRoutes = require('./src/routes/authRoutes');
 const linksRoutes = require('./src/routes/linksRoutes');
 const userRoutes = require('./src/routes/userRoutes');
 const paymentRoutes = require('./src/routes/paymentRoutes');
+const serviceCenterRoutes = require('./src/routes/serviceCenterRoutes');
 const cors = require('cors');
 const app = express();
 
@@ -38,6 +39,7 @@ app.use('/auth', authRoutes);
 app.use('/links', linksRoutes);
 app.use('/users', userRoutes);
 app.use('/payments', paymentRoutes);
+app.use('/service-center', serviceCenterRoutes);
 
 app.use((req, res, next) => {
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');

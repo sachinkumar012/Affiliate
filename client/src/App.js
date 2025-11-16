@@ -20,6 +20,7 @@ import ManagePayments from "./pages/payments/ManagePayments";
 import AnalyticsDashboard from "./pages/links/AnalyticsDashboard";
 import ForgetPassword from "./pages/ForgetPassword";
 import ResetPassword from "./pages/ResetPassword";
+import ServiceCenter from "./pages/ServiceCenter";
 
 function App() {
   // const [userDetails, setUserDetails] = useState(null);
@@ -111,6 +112,11 @@ function App() {
       {/* ✅ Add password reset routes */}
       <Route path="/forget-password" element={<ForgetPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+
+      {/* ✅ Add service center route */}
+      <Route path="/service-center" element={userDetails ?
+        <UserLayout><ServiceCenter /></UserLayout> :
+        <Navigate to="/login" />} />
 
     </Routes>
   );
